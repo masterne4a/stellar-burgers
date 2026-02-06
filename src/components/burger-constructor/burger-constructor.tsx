@@ -1,24 +1,69 @@
-import { FC, useMemo } from 'react';
+import { FC, useMemo, useState, useEffect } from 'react';
 import { TConstructorIngredient } from '@utils-types';
 import { BurgerConstructorUI } from '@ui';
+import { useSelector, useDispatch } from '../../services/store';
+import {
+  selectBun,
+  selectIngredients
+} from '../../services/Selectors/ConstructorSelectors';
+import {
+  selectOrderRequest,
+  selectOrderModalData
+} from '../../services/Selectors/OrderSelectors';
+import {
+  createOrder,
+  clearOrderModalData
+} from '../../services/Slices/OrdersSlice';
+import { clearConstructor } from '../../services/Slices/ConstructorIngredientSlice';
+import { useNavigate, useLocation } from 'react-router-dom';
+
+export type TConstructorItems = {
+  bun: TConstructorIngredient | null;
+  ingredients: TConstructorIngredient[];
+};
 
 export const BurgerConstructor: FC = () => {
-  /** TODO: взять переменные constructorItems, orderRequest и orderModalData из стора */
-  const constructorItems = {
-    bun: {
-      price: 0
-    },
-    ingredients: []
-  };
+  const [isOrderCreated, setIsOrderCreated] = useState(false);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const orderRequest = false;
+  const dispatch = useDispatch();
 
-  const orderModalData = null;
+  const bun = useSelector(selectBun);
+  const ingredients = useSelector(selectIngredients);
+  const orderRequest = useSelector(selectOrderRequest);
+  const orderModalData = useSelector(selectOrderModalData);
+
+  const constructorItems: TConstructorItems = useMemo(
+    () => ({
+      bun,
+      ingredients
+    }),
+    [bun, ingredients]
+  );
 
   const onOrderClick = () => {
     if (!constructorItems.bun || orderRequest) return;
+    const ingredientIds = [
+      constructorItems.bun._id,
+      ...constructorItems.ingredients.map((ing) => ing._id),
+      constructorItems.bun._id
+    ];
+    dispatch(createOrder(ingredientIds));
   };
-  const closeOrderModal = () => {};
+
+  const closeOrderModal = () => {
+    navigate(-1);
+    dispatch(clearOrderModalData());
+    setIsOrderCreated(false);
+  };
+
+  useEffect(() => {
+    if (orderModalData && !isOrderCreated) {
+      dispatch(clearConstructor());
+      setIsOrderCreated(true);
+    }
+  }, [orderModalData, dispatch, isOrderCreated]);
 
   const price = useMemo(
     () =>
@@ -30,7 +75,7 @@ export const BurgerConstructor: FC = () => {
     [constructorItems]
   );
 
-  return null;
+  //return null;
 
   return (
     <BurgerConstructorUI

@@ -1,21 +1,48 @@
-import { FC, useMemo } from 'react';
+import { FC, useMemo, useEffect } from 'react';
 import { Preloader } from '../ui/preloader';
 import { OrderInfoUI } from '../ui/order-info';
 import { TIngredient } from '@utils-types';
+import { selectIngredientData } from '../../services/Selectors/IngredientSelectors';
+import { useSelector } from '../../services/store';
+import { selectOrders } from '../../services/Selectors/OrderSelectors';
+import { selectFeedsOrders } from '../../services/Selectors/FeedsSelectors';
+import { useParams } from 'react-router-dom';
+import { useDispatch } from '../../services/store';
+import { fetchFeedsData } from '../../services/Slices/FeedsSlice';
+import { fetchOrdersData } from '../../services/Slices/OrdersSlice';
+import { selectIsUserAuthenticated } from '../../services/Selectors/UserSelectors';
+
+import { TOrder } from '../../utils/types';
 
 export const OrderInfo: FC = () => {
-  /** TODO: взять переменные orderData и ingredients из стора */
-  const orderData = {
-    createdAt: '',
-    ingredients: [],
-    _id: '',
-    status: '',
-    name: '',
-    updatedAt: 'string',
-    number: 0
-  };
+  const params = useParams<{ id?: string; number?: string }>();
+  const id = params.id ?? params.number;
+  const dispatch = useDispatch();
+  const isAuthenticated = useSelector(selectIsUserAuthenticated);
+  const userOrders: TOrder[] = useSelector(selectOrders);
+  const feedOrders: TOrder[] = useSelector(selectFeedsOrders);
+  const allOrders: TOrder[] = [...userOrders, ...feedOrders];
 
-  const ingredients: TIngredient[] = [];
+  // При прямом заходе на страницу деталей заказа гарантируем загрузку данных заказов
+  useEffect(() => {
+    if (feedOrders.length === 0) {
+      dispatch(fetchFeedsData());
+    }
+    if (isAuthenticated && userOrders.length === 0) {
+      dispatch(fetchOrdersData());
+    }
+  }, [dispatch, feedOrders.length, isAuthenticated, userOrders.length]);
+
+  /** TODO: взять переменные orderData и ingredients из стора */
+  const orderData = useMemo(
+    () =>
+      allOrders.find(
+        (order) => order._id === id || order.number === Number(id)
+      ),
+    [allOrders, id]
+  );
+
+  const ingredients: TIngredient[] = useSelector(selectIngredientData);
 
   /* Готовим данные для отображения */
   const orderInfo = useMemo(() => {

@@ -2,23 +2,37 @@ import { forwardRef, useMemo } from 'react';
 import { TIngredientsCategoryProps } from './type';
 import { TIngredient } from '@utils-types';
 import { IngredientsCategoryUI } from '../ui/ingredients-category';
+import { TConstructorIngredient } from '@utils-types';
+import {
+  selectBun,
+  selectIngredients
+} from '../../services/Selectors/ConstructorSelectors';
+import { useSelector, useDispatch } from '../../services/store';
+
+export type TConstructorItems = {
+  bun: TConstructorIngredient | null;
+  ingredients: TConstructorIngredient[];
+};
 
 export const IngredientsCategory = forwardRef<
   HTMLUListElement,
   TIngredientsCategoryProps
 >(({ title, titleRef, ingredients }, ref) => {
-  /** TODO: взять переменную из стора */
-  const burgerConstructor = {
-    bun: {
-      _id: ''
-    },
-    ingredients: []
-  };
+  const bun = useSelector(selectBun);
+  const constructorIngredients = useSelector(selectIngredients);
+
+  const burgerConstructor: TConstructorItems = useMemo(
+    () => ({
+      bun,
+      ingredients: constructorIngredients
+    }),
+    [bun, constructorIngredients]
+  );
 
   const ingredientsCounters = useMemo(() => {
     const { bun, ingredients } = burgerConstructor;
     const counters: { [key: string]: number } = {};
-    ingredients.forEach((ingredient: TIngredient) => {
+    ingredients.forEach((ingredient: TConstructorIngredient) => {
       if (!counters[ingredient._id]) counters[ingredient._id] = 0;
       counters[ingredient._id]++;
     });
