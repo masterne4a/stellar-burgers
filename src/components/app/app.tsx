@@ -67,7 +67,8 @@ export const App = () => {
   const isAuthChecked = useSelector(selectIsAuthChecked);
   const isAuthenticated = useSelector(selectIsUserAuthenticated);
   const navigate = useNavigate();
-  const background = (location.state as any)?.background;
+  const state = location.state as { background?: Location } | null;
+  const background = state?.background;
 
   useEffect(() => {
     dispatch(fetchUser()).finally(() => {
@@ -182,8 +183,7 @@ export const App = () => {
                 <Modal
                   title=''
                   onClose={() => {
-                    if (background) navigate(-1);
-                    else navigate('/profile/orders', { replace: true });
+                    navigate('/profile/orders', { replace: true });
                   }}
                 >
                   <OrderInfo />

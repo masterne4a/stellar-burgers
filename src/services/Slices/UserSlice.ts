@@ -26,8 +26,10 @@ export const fetchUser = createAsyncThunk<TUser, void, { rejectValue: string }>(
         return response.user;
       }
       return rejectWithValue('Не удалось получить данные пользователя');
-    } catch (error: any) {
-      return rejectWithValue(error.message || 'Ошибка сервера');
+    } catch (error: unknown) {
+      return rejectWithValue(
+        error instanceof Error ? error.message : 'Ошибка сервера'
+      );
     }
   }
 );
@@ -43,10 +45,12 @@ export const logoutUser = createAsyncThunk<void, void, { rejectValue: string }>(
         return;
       }
       return rejectWithValue('Не удалось выйти');
-    } catch (error: any) {
+    } catch (error: unknown) {
       deleteCookie('accessToken');
       deleteCookie('refreshToken');
-      return rejectWithValue(error.message || 'Ошибка сервера');
+      return rejectWithValue(
+        error instanceof Error ? error.message : 'Ошибка сервера'
+      );
     }
   }
 );
