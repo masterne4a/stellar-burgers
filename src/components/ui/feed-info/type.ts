@@ -1,5 +1,7 @@
+import { TFeedsState } from '../../../services/Slices/FeedsSlice';
+
 export type FeedInfoUIProps = {
-  feed: any;
+  feed: TFeedsState | { total: number; totalToday: number };
   readyOrders: number[];
   pendingOrders: number[];
 };

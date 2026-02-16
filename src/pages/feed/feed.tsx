@@ -1,15 +1,31 @@
+import { FC, useEffect, useCallback } from 'react';
 import { Preloader } from '@ui';
 import { FeedUI } from '@ui-pages';
-import { TOrder } from '@utils-types';
-import { FC } from 'react';
+import { useSelector, useDispatch } from '../../services/store';
+import {
+  selectFeedsOrders,
+  selectFeedsIsLoading
+} from '../../services/Selectors/FeedsSelectors';
+import { fetchFeedsData } from '../../services/Slices/FeedsSlice';
 
 export const Feed: FC = () => {
-  /** TODO: взять переменную из стора */
-  const orders: TOrder[] = [];
+  const orders = useSelector(selectFeedsOrders);
+  const isLoading = useSelector(selectFeedsIsLoading);
+  const dispatch = useDispatch();
 
-  if (!orders.length) {
+  const handleGetFeeds = useCallback(() => {
+    dispatch(fetchFeedsData());
+  }, [dispatch]);
+
+  useEffect(() => {
+    if (orders.length === 0) {
+      handleGetFeeds();
+    }
+  }, [handleGetFeeds, orders.length]);
+
+  if (isLoading && orders.length === 0) {
     return <Preloader />;
   }
 
-  <FeedUI orders={orders} handleGetFeeds={() => {}} />;
+  return <FeedUI orders={orders} handleGetFeeds={handleGetFeeds} />;
 };
