@@ -29,6 +29,37 @@ const testIngredient: TConstructorIngredient = {
   id: '1'
 };
 
+const testBunIngredient: TConstructorIngredient[] = [
+  {
+    _id: '4',
+    name: 'Test Bun',
+    type: 'bun',
+    proteins: 20,
+    fat: 10,
+    carbohydrates: 40,
+    calories: 200,
+    price: 200,
+    image: 'test-bun-image.png',
+    image_large: 'test-bun-image-large.png',
+    image_mobile: 'test-bun-image-mobile.png',
+    id: '4'
+  },
+  {
+    _id: '5',
+    name: 'Test Bun 2',
+    type: 'bun',
+    proteins: 25,
+    fat: 15,
+    carbohydrates: 50,
+    calories: 250,
+    price: 250,
+    image: 'test-bun-image2.png',
+    image_large: 'test-bun-image-large2.png',
+    image_mobile: 'test-bun-image-mobile2.png',
+    id: '5'
+  }
+];
+
 const testIngedients: TConstructorIngredient[] = [
   {
     _id: '1',
@@ -72,6 +103,32 @@ test('Проверяю обработку экшена добавления ин
 
   //проверяем, что общая цена обновилась
   expect(newState.totalPrice).toBe(testIngredient.price);
+});
+
+test('Проверяю обработку экшена добавления булки', () => {
+  //добавляем булку
+  const newState = constructorIngredientSlice.reducer(
+    initialState,
+    addIngredient(testBunIngredient[0])
+  );
+
+  //проверяем, что булка добавилась в конструктор
+  expect(newState.bun).toBe(testBunIngredient[0]);
+
+  //проверяем, что общая цена обновилась (булка считается дважды)
+  expect(newState.totalPrice).toBe(testBunIngredient[0].price * 2);
+
+  //добавляем другую булку
+  const updatedState = constructorIngredientSlice.reducer(
+    newState,
+    addIngredient(testBunIngredient[1])
+  );
+
+  //проверяем, что булка обновилась на новую
+  expect(updatedState.bun).toBe(testBunIngredient[1]);
+
+  //проверяем, что общая цена обновилась (новая булка считается дважды)
+  expect(updatedState.totalPrice).toBe(testBunIngredient[1].price * 2);
 });
 
 test('Проверяю обработку экшена удаления ингредиента', () => {

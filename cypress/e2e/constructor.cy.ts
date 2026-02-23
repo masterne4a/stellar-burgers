@@ -48,6 +48,18 @@ describe('проверяем работу страницы конструкто�
     }).as('getIngredientsStub');
 
     cy.visit('http://localhost:4000/');
+
+    // Сбрасываем стор
+    cy.window().then((win) => {
+      if (
+        win &&
+        (win as any).store &&
+        typeof (win as any).store.dispatch === 'function'
+      ) {
+        (win as any).store.dispatch({ type: 'RESET_APP' });
+      }
+    });
+    cy.wait('@getIngredientsStub');
   });
 
   afterEach(() => {
@@ -58,15 +70,11 @@ describe('проверяем работу страницы конструкто�
   });
 
   it('должен отображать список ингредиентов из мока', () => {
-    cy.wait('@getIngredientsStub');
-
     // Проверяем, что данные отрисовались на странице
     cy.contains('Краторная булка N-200i').should('be.visible');
   });
 
   it('Протестировано добавление ингредиента из списка в конструктор.', () => {
-    cy.wait('@getIngredientsStub');
-
     cy.contains('Краторная булка N-200i').closest('li').find('button').click();
 
     cy.contains('Мясо бессмертных моллюсков Protostomia')
@@ -79,8 +87,6 @@ describe('проверяем работу страницы конструкто�
   });
 
   it('Тест открытия и закрытия по клику на кнопку, модального окна ингредиента', () => {
-    cy.wait('@getIngredientsStub');
-
     cy.contains('Краторная булка N-200i').click();
 
     cy.get('#modals').should('contain', 'Краторная булка N-200i');
@@ -90,7 +96,6 @@ describe('проверяем работу страницы конструкто�
   });
 
   it('Тест открытия и закрытия по оверлею, модального окна ингредиента', () => {
-    cy.wait('@getIngredientsStub');
     cy.contains('Краторная булка N-200i').click();
 
     cy.get('#modals').should('contain', 'Краторная булка N-200i');
@@ -102,7 +107,7 @@ describe('проверяем работу страницы конструкто�
     mockAuthenticatedUser();
     mockOrderResponse();
     cy.wait('@getUserStub');
-    cy.wait('@getIngredientsStub');
+
     cy.get('header').should('contain', 'Mike1');
 
     cy.contains('Краторная булка N-200i').closest('li').find('button').click();

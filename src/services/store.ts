@@ -12,7 +12,7 @@ import {
   useSelector as selectorHook
 } from 'react-redux';
 
-export const rootReducer = combineReducers({
+const appReducer = combineReducers({
   user: userSlice.reducer,
   orders: ordersSlice.reducer,
   ingredients: ingredientSlice.reducer,
@@ -20,12 +20,24 @@ export const rootReducer = combineReducers({
   constructorIngredient: constructorIngredientSlice.reducer
 });
 
+export const rootReducer = (state: any, action: any) => {
+  if (action && action.type === 'RESET_APP') {
+    return appReducer(undefined, { type: '@@INIT' });
+  }
+  return appReducer(state, action);
+};
+
 export const store = configureStore({
   reducer: rootReducer,
   devTools: process.env.NODE_ENV !== 'production'
 });
 
-export type RootState = ReturnType<typeof rootReducer>;
+// Утилита для тестов: сброс состояния приложения до initial state
+export const resetStore = () => {
+  store.dispatch({ type: 'RESET_APP' });
+};
+
+export type RootState = ReturnType<typeof appReducer>;
 
 export type AppDispatch = typeof store.dispatch;
 

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1771531535699" clover="3.2.0">
-  <project timestamp="1771531535700" name="All files">
-    <metrics statements="859" coveredstatements="474" conditionals="26" coveredconditionals="20" methods="46" coveredmethods="7" elements="931" coveredelements="501" complexity="0" loc="859" ncloc="859" packages="3" files="8" classes="8"/>
+<coverage generated="1771852092641" clover="3.2.0">
+  <project timestamp="1771852092641" name="All files">
+    <metrics statements="871" coveredstatements="488" conditionals="30" coveredconditionals="24" methods="48" coveredmethods="8" elements="949" coveredelements="520" complexity="0" loc="871" ncloc="871" packages="3" files="8" classes="8"/>
     <package name="services">
-      <metrics statements="35" coveredstatements="35" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+      <metrics statements="47" coveredstatements="43" conditionals="2" coveredconditionals="1" methods="3" coveredmethods="1"/>
       <file name="store.ts" path="C:\Users\Asus\dev\react\stellar-burgers\src\services\store.ts">
-        <metrics statements="35" coveredstatements="35" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="0"/>
+        <metrics statements="47" coveredstatements="43" conditionals="2" coveredconditionals="1" methods="3" coveredmethods="1"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
         <line num="3" count="1" type="stmt"/>
@@ -28,12 +28,12 @@
         <line num="20" count="1" type="stmt"/>
         <line num="21" count="1" type="stmt"/>
         <line num="22" count="1" type="stmt"/>
-        <line num="23" count="1" type="stmt"/>
-        <line num="24" count="1" type="stmt"/>
-        <line num="25" count="1" type="stmt"/>
-        <line num="26" count="1" type="stmt"/>
-        <line num="27" count="1" type="stmt"/>
-        <line num="28" count="1" type="stmt"/>
+        <line num="23" count="1" type="cond" truecount="1" falsecount="0"/>
+        <line num="24" count="3" type="cond" truecount="0" falsecount="1"/>
+        <line num="25" count="0" type="stmt"/>
+        <line num="26" count="0" type="stmt"/>
+        <line num="27" count="3" type="stmt"/>
+        <line num="28" count="3" type="stmt"/>
         <line num="29" count="1" type="stmt"/>
         <line num="30" count="1" type="stmt"/>
         <line num="31" count="1" type="stmt"/>
@@ -41,12 +41,24 @@
         <line num="33" count="1" type="stmt"/>
         <line num="34" count="1" type="stmt"/>
         <line num="35" count="1" type="stmt"/>
+        <line num="36" count="1" type="stmt"/>
+        <line num="37" count="0" type="stmt"/>
+        <line num="38" count="0" type="stmt"/>
+        <line num="39" count="1" type="stmt"/>
+        <line num="40" count="1" type="stmt"/>
+        <line num="41" count="1" type="stmt"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="43" count="1" type="stmt"/>
+        <line num="44" count="1" type="stmt"/>
+        <line num="45" count="1" type="stmt"/>
+        <line num="46" count="1" type="stmt"/>
+        <line num="47" count="1" type="stmt"/>
       </file>
     </package>
     <package name="services.Slices">
-      <metrics statements="542" coveredstatements="352" conditionals="26" coveredconditionals="20" methods="27" coveredmethods="7"/>
+      <metrics statements="542" coveredstatements="358" conditionals="28" coveredconditionals="23" methods="27" coveredmethods="7"/>
       <file name="ConstructorIngredientSlice.ts" path="C:\Users\Asus\dev\react\stellar-burgers\src\services\Slices\ConstructorIngredientSlice.ts">
-        <metrics statements="146" coveredstatements="86" conditionals="6" coveredconditionals="4" methods="7" coveredmethods="3"/>
+        <metrics statements="146" coveredstatements="92" conditionals="8" coveredconditionals="7" methods="7" coveredmethods="3"/>
         <line num="1" count="1" type="stmt"/>
         <line num="2" count="1" type="stmt"/>
         <line num="3" count="1" type="stmt"/>
@@ -80,17 +92,17 @@
         <line num="31" count="1" type="stmt"/>
         <line num="32" count="1" type="stmt"/>
         <line num="33" count="1" type="cond" truecount="1" falsecount="0"/>
-        <line num="34" count="5" type="stmt"/>
-        <line num="35" count="5" type="stmt"/>
-        <line num="36" count="5" type="stmt"/>
-        <line num="37" count="5" type="cond" truecount="0" falsecount="1"/>
-        <line num="38" count="0" type="stmt"/>
-        <line num="39" count="0" type="stmt"/>
-        <line num="40" count="0" type="stmt"/>
-        <line num="41" count="0" type="stmt"/>
-        <line num="42" count="0" type="stmt"/>
-        <line num="43" count="0" type="stmt"/>
-        <line num="44" count="5" type="stmt"/>
+        <line num="34" count="7" type="stmt"/>
+        <line num="35" count="7" type="stmt"/>
+        <line num="36" count="7" type="stmt"/>
+        <line num="37" count="7" type="cond" truecount="1" falsecount="0"/>
+        <line num="38" count="2" type="stmt"/>
+        <line num="39" count="2" type="cond" truecount="1" falsecount="0"/>
+        <line num="40" count="1" type="stmt"/>
+        <line num="41" count="1" type="stmt"/>
+        <line num="42" count="2" type="stmt"/>
+        <line num="43" count="2" type="stmt"/>
+        <line num="44" count="7" type="cond" truecount="1" falsecount="0"/>
         <line num="45" count="5" type="stmt"/>
         <line num="46" count="5" type="stmt"/>
         <line num="47" count="5" type="stmt"/>
