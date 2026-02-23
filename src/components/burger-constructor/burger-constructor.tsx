@@ -53,7 +53,7 @@ export const BurgerConstructor: FC = () => {
   };
 
   const closeOrderModal = () => {
-    navigate(-1);
+    // navigate(-1);
     dispatch(clearOrderModalData());
     setIsOrderCreated(false);
   };
